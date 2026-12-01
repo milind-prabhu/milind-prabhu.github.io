@@ -27,8 +27,6 @@ author_links:
   "Gary Hoppenworth": "https://garytho.github.io/"
   "Chaitanya Nalam": "https://nalamchaitanya.github.io/"
 under_submission:
-  - title: "Compress, Solve, and Lift: Coresets for Fair Division"
-    citation: "Sudarshan Shyam"
   - title: "A $(4m - 5)$-Competitive Deterministic Algorithm for Online Transportation"
     citation: "Aditya Anand, Jonathan Conroy, Ian DeHaan, Gary Hoppenworth, Chaitanya Nalam"
   - title: "The Price of Capacities for Clustering Coresets"
@@ -187,4 +185,5 @@ under_submission:
     });
   })();
 </script>
+
 
