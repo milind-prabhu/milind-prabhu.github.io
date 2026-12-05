@@ -175,7 +175,7 @@ redirect_from:
             </li>
             <li>
               <a class="paper-title" href="https://arxiv.org/abs/2610.11006">Non-Clairvoyant Scheduling is Hard Even for Trees</a>
-              <span class="paper-meta">Preprint 2026</span>
+              <span class="paper-meta">SPAA 2027</span>
               <span class="paper-authors">with <a href="https://www.cse.wustl.edu/~kunal/">Kunal Agrawal</a>, <a href="https://www.linkedin.com/in/owen-druzgal-b00b872a8">Owen Druzgal</a>, and <a href="https://www.moeheart.cn/">Jinhao Zhao</a></span>
             </li>
           </ol>
@@ -216,3 +216,4 @@ redirect_from:
     });
   })();
 </script>
+
