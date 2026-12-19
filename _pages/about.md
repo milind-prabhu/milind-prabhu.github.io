@@ -29,8 +29,8 @@ redirect_from:
     <section class="hero" id="top">
       <div class="hero__content">
         <h1>Milind Prabhu</h1>
-        <p class="hero__meta">I recently defended my PhD in Computer Science at the <a href="https://theory.engin.umich.edu/">University of Michigan</a>, advised by <a href="https://bansal.engin.umich.edu/">Nikhil Bansal</a>.</p>
         <p class="hero__copy">I design algorithms for big data.</p>
+        <p class="hero__meta">I recently defended my PhD in Computer Science at the <a href="https://theory.engin.umich.edu/">University of Michigan</a>, advised by <a href="https://bansal.engin.umich.edu/">Nikhil Bansal</a>.</p>
         <p class="hero__alignment">Recently, I have been exploring AI alignment. I attended the <a href="https://www.iliad.ac/intensive">ILIAD Intensive</a> in the Bay Area and will be attending the <a href="https://www.iliad.ac/fellowship">ILIAD Fellowship</a> soon.</p>
       </div>
       <div class="hero__portrait">
