@@ -31,6 +31,7 @@ under_submission:
     citation: "Aditya Anand, Jonathan Conroy, Ian DeHaan, Gary Hoppenworth, Chaitanya Nalam"
   - title: "The Price of Capacities for Clustering Coresets"
     citation: "Chris Schwiegelshohn, Sudarshan Shyam"
+    paperurl: "https://arxiv.org/abs/2612.07399"
 ---
 
 <script>
@@ -114,7 +115,11 @@ under_submission:
       {% for paper in page.under_submission %}
         <li class="publication-archive-card">
           <div class="publication-archive-card__header">
-            <span class="publication-archive-card__title">{{ paper.title }}</span>
+            {% if paper.paperurl %}
+              <a class="publication-archive-card__title" href="{{ paper.paperurl }}">{{ paper.title }}</a>
+            {% else %}
+              <span class="publication-archive-card__title">{{ paper.title }}</span>
+            {% endif %}
             <span class="publication-archive-card__venue">In submission</span>
           </div>
 
@@ -125,6 +130,16 @@ under_submission:
               {% if author_url %}<a href="{{ author_url }}">{{ author }}</a>{% else %}{{ author }}{% endif %}{% unless forloop.last %}{% if forloop.length == 2 %} and {% elsif forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}
             {% endfor %}
           </p>
+          {% if paper.paperurl or paper.leanurl %}
+            <div class="paper-actions">
+              {% if paper.paperurl %}
+                <a class="paper-link" href="{{ paper.paperurl }}" aria-label="View on arXiv"><i class="ai ai-arxiv" aria-hidden="true"></i><span>arXiv</span></a>
+              {% endif %}
+              {% if paper.leanurl %}
+                <a class="paper-link paper-link--lean" href="{{ paper.leanurl }}" aria-label="View Lean formalization on GitHub"><i class="fab fa-github" aria-hidden="true"></i><span>Lean</span></a>
+              {% endif %}
+            </div>
+          {% endif %}
         </li>
       {% endfor %}
     </ol>
