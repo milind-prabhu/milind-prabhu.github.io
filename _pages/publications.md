@@ -32,6 +32,8 @@ under_submission:
   - title: "The Price of Capacities for Clustering Coresets"
     citation: "Chris Schwiegelshohn, Sudarshan Shyam"
     paperurl: "https://arxiv.org/abs/2612.07399"
+    summary: >-
+      We obtain optimal coreset sizes, up to logarithmic factors, for capacitated clustering in Euclidean spaces. We show that capacity constraints can require larger coresets than unconstrained clustering—the first work to identify this gap.
 ---
 
 <script>
@@ -130,14 +132,22 @@ under_submission:
               {% if author_url %}<a href="{{ author_url }}">{{ author }}</a>{% else %}{{ author }}{% endif %}{% unless forloop.last %}{% if forloop.length == 2 %} and {% elsif forloop.rindex == 2 %}, and {% else %}, {% endif %}{% endunless %}
             {% endfor %}
           </p>
-          {% if paper.paperurl or paper.leanurl %}
+          {% if paper.paperurl or paper.leanurl or paper.summary %}
             <div class="paper-actions">
+              {% if paper.summary %}
+                <button class="paper-summary-toggle" type="button" aria-expanded="false" aria-controls="submission-summary-{{ forloop.index }}"><span class="paper-summary-toggle__icon" aria-hidden="true">+</span> Summary</button>
+              {% endif %}
               {% if paper.paperurl %}
                 <a class="paper-link" href="{{ paper.paperurl }}" aria-label="View on arXiv"><i class="ai ai-arxiv" aria-hidden="true"></i><span>arXiv</span></a>
               {% endif %}
               {% if paper.leanurl %}
                 <a class="paper-link paper-link--lean" href="{{ paper.leanurl }}" aria-label="View Lean formalization on GitHub"><i class="fab fa-github" aria-hidden="true"></i><span>Lean</span></a>
               {% endif %}
+            </div>
+          {% endif %}
+          {% if paper.summary %}
+            <div class="paper-summary-box" id="submission-summary-{{ forloop.index }}" hidden>
+              {{ paper.summary }}
             </div>
           {% endif %}
         </li>
