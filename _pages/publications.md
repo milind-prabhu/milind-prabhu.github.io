@@ -112,7 +112,7 @@ under_submission:
   </ol>
 
   <section class="publications-archive__submissions" aria-labelledby="under-submission-title">
-    <h2 id="under-submission-title">Under submission</h2>
+    <h2 id="under-submission-title">In submission</h2>
     <ol class="publications-archive__list">
       {% for paper in page.under_submission %}
         <li class="publication-archive-card">
