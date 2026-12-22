@@ -176,7 +176,7 @@ under_submission:
       return;
     }
 
-    // Move the original cards, preserving summaries, links, and rendered math.
+    /* Move the original cards, preserving summaries, links, and rendered math. */
     var cards = Array.from(dateList.children);
     var topics = [
       "Data compression & coresets",
