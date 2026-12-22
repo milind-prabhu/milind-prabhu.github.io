@@ -1,6 +1,7 @@
 ---
 title: "Online Graph Balancing and the Power of Two Choices"
 collection: publications
+topic: 'Load balancing & online algorithms'
 venue: 'FOCS'
 date: 2026-05-01
 citation: 'Nikhil Bansal, Sahil Singla, Siddharth M. Sundaram'
@@ -11,4 +12,5 @@ summary: |-
 
   <p>We ask what happens when the two choices come from an arbitrary, possibly highly non-uniform distribution over bins. We observe that in this setting, surprisingly, the greedy strategy fails badly! The main contribution is a different algorithm that still keeps the maximum load within an $O(\log\log n)$ factor of the best possible.</p>
 ---
+
 

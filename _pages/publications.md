@@ -54,13 +54,20 @@ under_submission:
 
   <header class="publications-archive__intro">
     <h1>All publications</h1>
-    <p>Research papers and preprints, newest first. Authors are listed alphabetically.</p>
+    <p>Research papers and preprints. Authors are listed alphabetically.</p>
   </header>
 
+  <div class="publication-order" role="group" aria-label="Publication ordering" hidden>
+    <button class="publication-order__button" type="button" data-publication-order="date" aria-pressed="true" aria-controls="publications-results">Chronological</button>
+    <button class="publication-order__button" type="button" data-publication-order="topic" aria-pressed="false" aria-controls="publications-results">By topic</button>
+  </div>
+  <p class="publication-order__description" id="publication-order-description" aria-live="polite">Newest first.</p>
+
   {% assign all_papers = site.publications | concat: site.preprints | sort: 'date' | reverse %}
-  <ol class="publications-archive__list">
+  <div id="publications-results">
+  <ol class="publications-archive__list" id="publications-date-list">
     {% for paper in all_papers %}
-      <li class="publication-archive-card">
+      <li class="publication-archive-card" data-topic="{{ paper.topic | default: 'Other research' | escape }}">
         <div class="publication-archive-card__header">
           {% if paper.paperurl %}
             <a class="publication-archive-card__title" href="{{ paper.paperurl }}">{{ paper.title }}</a>
@@ -110,6 +117,8 @@ under_submission:
       </li>
     {% endfor %}
   </ol>
+  <div class="publications-topic-groups" id="publications-topic-groups" hidden></div>
+  </div>
 
   <section class="publications-archive__submissions" aria-labelledby="under-submission-title">
     <h2 id="under-submission-title">In submission</h2>
@@ -155,6 +164,76 @@ under_submission:
     </ol>
   </section>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var controls = document.querySelector(".publication-order");
+    var dateList = document.getElementById("publications-date-list");
+    var topicGroups = document.getElementById("publications-topic-groups");
+    var description = document.getElementById("publication-order-description");
+
+    if (!controls || !dateList || !topicGroups || !description) {
+      return;
+    }
+
+    // Move the original cards, preserving summaries, links, and rendered math.
+    var cards = Array.from(dateList.children);
+    var topics = [
+      "Data compression & coresets",
+      "Load balancing & online algorithms",
+      "Streaming algorithms",
+      "Learning & query complexity"
+    ];
+    cards.forEach(function (card) {
+      var topic = card.getAttribute("data-topic") || "Other research";
+      card.setAttribute("data-topic", topic);
+      if (topics.indexOf(topic) === -1) {
+        topics.push(topic);
+      }
+    });
+
+    var groups = new Map();
+    topics.forEach(function (topic, index) {
+      if (!cards.some(function (card) { return card.getAttribute("data-topic") === topic; })) {
+        return;
+      }
+      var section = document.createElement("section");
+      section.className = "publications-topic-group";
+      var heading = document.createElement("h2");
+      heading.className = "publications-topic-group__title";
+      heading.id = "publications-topic-title-" + index;
+      heading.textContent = topic;
+      section.setAttribute("aria-labelledby", heading.id);
+      var list = document.createElement("ol");
+      list.className = "publications-archive__list";
+      section.appendChild(heading);
+      section.appendChild(list);
+      topicGroups.appendChild(section);
+      groups.set(topic, list);
+    });
+
+    function setOrder(order) {
+      var byTopic = order === "topic";
+      cards.forEach(function (card) {
+        var destination = byTopic ? groups.get(card.getAttribute("data-topic")) : dateList;
+        destination.appendChild(card);
+      });
+      dateList.hidden = byTopic;
+      topicGroups.hidden = !byTopic;
+      controls.querySelectorAll("[data-publication-order]").forEach(function (button) {
+        button.setAttribute("aria-pressed", button.getAttribute("data-publication-order") === order ? "true" : "false");
+      });
+      description.textContent = byTopic ? "Grouped by topic; newest first within each group." : "Newest first.";
+    }
+
+    controls.querySelectorAll("[data-publication-order]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        setOrder(button.getAttribute("data-publication-order"));
+      });
+    });
+    controls.hidden = false;
+  });
+</script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -210,5 +289,6 @@ under_submission:
     });
   })();
 </script>
+
 
 

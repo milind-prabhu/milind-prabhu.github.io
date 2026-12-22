@@ -1,8 +1,10 @@
 ---
 title: "Compress, Solve, and Lift: Coresets for Fair Division"
 collection: publications
+topic: 'Data compression & coresets'
 venue: 'AAAI'
 venue_display: 'AAAI 2027'
 date: 2027-02-01
 citation: 'Sudarshan Shyam'
 ---
+
